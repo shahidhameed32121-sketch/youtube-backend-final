@@ -1,9 +1,9 @@
-const multer = require("multer"); // 'import' ki jagah 'require'
+const multer = require("multer"); 
 
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
-    // Folder ka path
-    cb(null, "./public/temp");
+    // ⚠️ Change: Vercel par sirf '/tmp' folder allowed hota hai
+    cb(null, "/tmp");
   },
   filename: function (req, file, cb) {
     // File ka naam wahi rakho jo asli hai
@@ -15,5 +15,4 @@ const upload = multer({
   storage, 
 });
 
-// 'export' ki jagah 'module.exports'
 module.exports = { upload };
